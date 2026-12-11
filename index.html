@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سرزمین رویایی ریاضی چهارم ✨</title>
+
+  <!-- فونت وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #4a1d48;
+      transition: background 0.7s ease;
+    }
+
+    /* تم‌های پاستلی دخترانه برای سه سرزمین */
+    body.land-0 {
+      background: linear-gradient(135deg, #fff1f5 0%, #ffe4ec 45%, #fef6e4 100%);
+    }
+    body.land-1 {
+      background: linear-gradient(135deg, #f5f3ff 0%, #fae8ff 50%, #fce7f3 100%);
+    }
+    body.land-2 {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fef9c3 50%, #fce7f3 100%);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.2); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      75% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .float-anim { animation: floatSlow 3.4s ease-in-out infinite; }
+    .pop-in { animation: popIn 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 30px rgba(157, 23, 77, 0.08);
+    }
+
+    .btn-dream {
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 55%, #fbbf24 125%);
+      color: #ffffff;
+      border-bottom: 4px solid rgba(134, 25, 143, 0.32);
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.24);
+    }
+    .btn-dream:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.36);
+    }
+    .btn-dream:active:not(:disabled) {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+    .btn-dream:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .mcq-option {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+      border: 2px solid #fbcfe8;
+      border-bottom-width: 4px;
+      transition: all 0.18s ease;
+    }
+    .mcq-option:hover {
+      border-color: #ec4899;
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #fff1f2 0%, #fce7f3 100%);
+    }
+    .mcq-option.selected {
+      border-color: #9333ea;
+      background: linear-gradient(135deg, #fae8ff 0%, #fce7f3 100%);
+      box-shadow: 0 4px 16px rgba(147, 51, 234, 0.2);
+    }
+
+    /* نمایش کسر عمودی */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      font-weight: 800;
+      color: #86198f;
+      line-height: 1.05;
+      font-size: 0.95em;
+    }
+    .frac .num {
+      border-bottom: 2px solid #86198f;
+      padding: 0 6px 2px 6px;
+    }
+    .frac .den {
+      padding: 2px 6px 0 6px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+  </style>
+</head>
+<body class="land-0 selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- اکلیل‌های پس‌زمینه -->
+  <div id="bg-sparkles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- نوار بالای صفحه: بسیار خلوت و مینیمال -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-1">
+    <div class="max-w-5xl mx-auto glass-card rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+
+      <!-- سمت راست: نام بازیکن + امتیاز کل + راهنما + کوله‌پشتی + صدا -->
+      <div id="top-essentials" class="hidden flex-wrap items-center gap-2 sm:gap-3">
+        <!-- نام بازیکن -->
+        <button onclick="openEditNameModal()" title="ویرایش نام" class="bg-pink-50 hover:bg-pink-100 border border-pink-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition">
+          <span class="text-base">👑</span>
+          <span id="header-player-name" class="text-xs sm:text-sm font-black text-purple-950">قهرمان</span>
+        </button>
+
+        <!-- امتیاز کل ذخیره‌شده -->
+        <div class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+          <span class="text-sm">💎</span>
+          <span class="text-xs sm:text-sm font-black"><span id="header-total-score">۰</span> امتیاز</span>
+        </div>
+
+        <!-- راهنمای باقی‌مانده -->
+        <div class="bg-amber-50 border border-amber-300 text-amber-950 px-2.5 py-1.5 rounded-xl flex items-center gap-1 text-xs sm:text-sm font-extrabold" title="تعداد راهنمای باقی‌مانده در این سرزمین">
+          <span>💡</span>
+          <span id="header-hints-text">۷ از ۷</span>
+        </div>
+
+        <!-- دکمه کوله‌پشتی گنج‌ها -->
+        <button onclick="openBackpackModal()" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm font-extrabold transition">
+          <span>🎒</span>
+          <span class="hidden sm:inline">کوله‌پشتی گنج‌ها</span>
+          <span id="header-bag-count" class="bg-emerald-500 text-white text-[11px] font-black px-1.5 py-0.2 rounded-full">۰</span>
+        </button>
+
+        <!-- دکمه قطع/وصل صدا -->
+        <button onclick="toggleSound()" id="sound-btn" title="قطع / وصل صدا" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 w-9 h-9 rounded-xl flex items-center justify-center text-base transition">
+          🔊
+        </button>
+      </div>
+
+      <!-- عنوان ساده در صفحه شروع -->
+      <div id="welcome-top-label" class="flex items-center gap-2">
+        <span class="text-lg">✨</span>
+        <span class="text-xs sm:text-sm font-black text-purple-900">سرزمین رویایی ریاضی چهارم</span>
+        <button onclick="toggleSound()" id="sound-btn-welcome" title="قطع / وصل صدا" class="bg-pink-50 hover:bg-pink-100 border border-pink-200 w-8 h-8 rounded-xl flex items-center justify-center text-sm transition mr-1">
+          🔊
+        </button>
+      </div>
+
+      <!-- سمت چپ بالا: تایمر دقیق (شروع با اولین کلیک، صفر با تغییر سرزمین) -->
+      <div dir="ltr" class="bg-white/90 border-2 border-pink-300 px-3 py-1 rounded-xl flex items-center gap-2 shadow-sm">
+        <span class="text-base">⏱️</span>
+        <span id="timer-display" class="font-black text-sm sm:text-base text-purple-950 tracking-wider">00:00</span>
+        <span id="timer-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- محتوای اصلی -->
+  <main class="relative z-30 max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ۱. صفحه اول شروع (Start Screen) با توضیح خلاصه، هدفمند و انگیزشی -->
+    <section id="welcome-screen" class="min-h-[82vh] flex items-center justify-center">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-9 max-w-2xl w-full text-center pop-in space-y-5">
+
+        <div class="w-24 h-24 mx-auto float-anim">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow">
+            <circle cx="60" cy="60" r="52" fill="#fce7f3" stroke="#f472b6" stroke-width="3"/>
+            <path d="M34 45 L44 24 L60 36 L76 24 L86 45 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="44" cy="22" r="4" fill="#ec4899"/>
+            <circle cx="60" cy="18" r="4.5" fill="#a855f7"/>
+            <circle cx="76" cy="22" r="4" fill="#ec4899"/>
+            <circle cx="46" cy="65" r="4.5" fill="#581c87"/>
+            <circle cx="74" cy="65" r="4.5" fill="#581c87"/>
+            <ellipse cx="37" cy="73" rx="6" ry="3" fill="#fbcfe8"/>
+            <ellipse cx="83" cy="73" rx="6" ry="3" fill="#fbcfe8"/>
+            <path d="M50 75 Q60 85 70 75" fill="none" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-purple-600 to-amber-500">
+            ماجراجویی در سرزمین رویایی ریاضی ✨
+          </h1>
+          <p class="text-xs sm:text-sm text-purple-900 font-bold mt-1.5">
+            آماده‌ای با هوش و خلاقیت خودت، سه سرزمین جادویی رو کشف کنی و گنج‌های بزرگ بسازی؟
+          </p>
+        </div>
+
+        <!-- معرفی هدفمند و انگیزشی سناریوها -->
+        <div class="bg-gradient-to-br from-pink-50 via-purple-50 to-amber-50 border-2 border-pink-200 rounded-3xl p-4 sm:p-5 text-right space-y-3">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-black text-pink-700">
+            <span>🎯</span>
+            <span>هدف این ماجراجویی چیه؟</span>
+          </div>
+          <p class="text-xs sm:text-sm text-purple-950 leading-relaxed font-medium">
+            در این بازی به <strong>سه سرزمین رویایی</strong> سفر می‌کنی:
+            <span class="text-pink-700 font-extrabold">«باغ اسرارآمیز شکوفه‌ها 🌸»</span>،
+            <span class="text-purple-700 font-extrabold">«قصر شیرینی‌پزی رنگین‌کمان 🧁»</span> و
+            <span class="text-amber-700 font-extrabold">«جزیره ستاره‌های آرزو 🌟»</span>!
+          </p>
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-purple-200 text-xs sm:text-sm text-purple-900 leading-relaxed font-medium space-y-1.5">
+            <div>🪄 <strong>هدفگذاری زنجیره‌ای و ساخت‌وساز:</strong> با حل هر معمای ریاضی امتیاز می‌گیری. با رسیدن به <strong>هر ۱۰۰ امتیاز</strong>، در «کارگاه ساخت و خرید» یک وسیله جادویی می‌سازی که کلیدِ خرید وسیله بعدی است تا در نهایت <strong>گنج بزرگ هر سرزمین</strong> را به ثمر برسانی!</div>
+            <div>💖 <strong>دوستی با نگهبانان مهربان:</strong> در لایه آخر هر سرزمین، با نگهبان مهربان آنجا دوست می‌شوی و با امتیازهای ذخیره‌شده‌ات به سرزمین بعدی سفر می‌کنی.</div>
+          </div>
+        </div>
+
+        <!-- کادر ورود نام -->
+        <div class="bg-white/90 p-4 rounded-2xl border-2 border-pink-200 text-right">
+          <label for="player-name-input" class="block text-xs sm:text-sm font-extrabold text-purple-900 mb-2">
+            🎀 اسم قشنگت چیه قهرمان؟ (تا با اسم خودت صدات کنم):
+          </label>
+          <input
+            type="text"
+            id="player-name-input"
+            placeholder="مثلاً: سارا، نازنین، النا..."
+            maxlength="24"
+            class="w-full px-4 py-3 rounded-xl border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-base font-bold text-purple-950 bg-pink-50/40"
+          />
+          <p id="name-error" class="hidden text-xs font-extrabold text-rose-600 mt-1.5">
+            لطفاً اول اسم قشنگت رو بنویس عزیزم! 🌸
+          </p>
+        </div>
+
+        <div id="saved-banner" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl px-4 py-2.5 text-xs text-emerald-900 flex items-center justify-between">
+          <span>✨ پیشرفت ذخیره‌شده: <strong id="saved-score-val">۰</strong> امتیاز</span>
+          <button onclick="resetAllProgress()" class="text-rose-600 underline font-extrabold">شروع از نو</button>
+        </div>
+
+        <button onclick="startGame()" class="btn-dream w-full py-3.5 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2">
+          <span>شروع ماجراجویی ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ۲. صفحه اصلی بازی -->
+    <section id="gameplay-screen" class="hidden space-y-4">
+
+      <!-- کارت سناریو و نقشه زنجیره هدفگذاری -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row items-center gap-3.5">
+          <div id="land-svg" class="w-20 h-20 flex-shrink-0 float-anim"></div>
+          <div class="flex-1 text-center sm:text-right space-y-1">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <h2 id="land-title" class="text-lg sm:text-xl font-black text-purple-950"></h2>
+              <span id="layer-badge" class="bg-pink-100 text-pink-800 border border-pink-300 text-xs font-extrabold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <p id="layer-story" class="text-xs sm:text-sm text-purple-900/90 leading-relaxed font-medium"></p>
+          </div>
+        </div>
+
+        <!-- نقشه زنجیره هدفگذاری ۱۰۰ -> ۲۰۰ -> ۳۰۰ -->
+        <div id="goal-chain-grid" class="grid grid-cols-3 gap-2 pt-1"></div>
+      </div>
+
+      <!-- بنر غول مهربان مرحله آخر (فقط در سوال ۱۰ ظاهر می‌شود) -->
+      <div id="boss-banner" class="hidden glass-card rounded-3xl p-4 bg-gradient-to-r from-amber-50 via-pink-50 to-purple-50 border-2 border-amber-300 pop-in">
+        <div class="flex flex-col sm:flex-row items-center gap-3.5">
+          <div id="boss-svg" class="w-20 h-20 flex-shrink-0 float-anim"></div>
+          <div class="flex-1 text-center sm:text-right">
+            <span class="inline-block bg-amber-200 text-amber-950 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1">💖 نگهبان مهربان این سرزمین</span>
+            <h3 id="boss-name" class="text-base sm:text-lg font-black text-purple-950"></h3>
+            <p id="boss-dialogue" class="text-xs sm:text-sm text-purple-900 mt-0.5 leading-relaxed font-medium"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- کارت سوال -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-pink-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span id="q-type-badge" class="px-3 py-1 rounded-xl text-xs font-black bg-pink-500 text-white"></span>
+            <span id="q-points-badge" class="px-2.5 py-1 rounded-xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300"></span>
+          </div>
+
+          <button id="hint-btn" onclick="useHint()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition flex items-center gap-1.5 disabled:opacity-45">
+            <span>💡 راهنما</span>
+            <span id="hint-btn-badge" class="bg-amber-500 text-white px-1.5 py-0.2 rounded-full text-xs">۷</span>
+          </button>
+        </div>
+
+        <!-- باکس راهنما -->
+        <div id="hint-box" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed pop-in">
+          <div class="font-black text-amber-800 mb-0.5">✨ راهنمایی برای <span id="hint-player-name"></span>:</div>
+          <p id="hint-text" class="font-medium"></p>
+        </div>
+
+        <!-- صورت سوال -->
+        <div id="question-text" class="text-base sm:text-lg font-extrabold text-purple-950 leading-loose"></div>
+
+        <!-- تصویر SVG اختصاصی سوال (در صورت وجود) -->
+        <div id="question-visual" class="hidden bg-white/90 border-2 border-pink-100 rounded-2xl p-3 sm:p-4 flex justify-center items-center overflow-x-auto"></div>
+
+        <!-- پاسخ‌دهی تستی -->
+        <div id="mcq-area" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+
+        <!-- پاسخ‌دهی تشریحی (بدون کادر چرک‌نویس) -->
+        <div id="desc-area" class="hidden pt-1">
+          <!-- ۱. کادر پاسخ عددی -->
+          <div id="desc-number-box" class="bg-pink-50/80 p-4 rounded-2xl border-2 border-pink-200 max-w-md mx-auto">
+            <label for="desc-num-input" class="block text-xs sm:text-sm font-extrabold text-pink-800 mb-2 text-center">
+              ✍️ پاسخ نهایی را بنویس:
+            </label>
+            <input type="text" id="desc-num-input" placeholder="عدد پاسخ را وارد کن..." class="w-full px-4 py-3 rounded-xl border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-lg font-black text-purple-950 bg-white text-center" />
+          </div>
+
+          <!-- ۲. کادر پاسخ کسری (صورت و مخرج) -->
+          <div id="desc-fraction-box" class="hidden bg-pink-50/80 p-4 rounded-2xl border-2 border-pink-200 flex flex-col items-center max-w-md mx-auto">
+            <span class="text-xs sm:text-sm font-extrabold text-pink-800 mb-2.5">✍️ صورت و مخرج کسر را بنویس:</span>
+            <div class="flex flex-col items-center gap-1.5 bg-white px-7 py-3.5 rounded-2xl border-2 border-purple-200">
+              <input type="text" id="frac-num-input" placeholder="صورت" class="w-24 px-2 py-1.5 rounded-lg border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-center text-base font-black text-purple-950" />
+              <div class="w-28 h-1 bg-purple-700 rounded-full"></div>
+              <input type="text" id="frac-den-input" placeholder="مخرج" class="w-24 px-2 py-1.5 rounded-lg border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-center text-base font-black text-purple-950" />
+            </div>
+          </div>
+
+          <!-- ۳. کادر پاسخ عدد مخلوط (عدد صحیح + صورت و مخرج) -->
+          <div id="desc-mixed-box" class="hidden bg-pink-50/80 p-4 rounded-2xl border-2 border-pink-200 flex flex-col items-center max-w-md mx-auto">
+            <span class="text-xs sm:text-sm font-extrabold text-pink-800 mb-2.5">✍️ عدد مخلوط (عدد صحیح و کسر) را بنویس:</span>
+            <div class="flex items-center gap-3 bg-white px-6 py-3.5 rounded-2xl border-2 border-purple-200" dir="ltr">
+              <input type="text" id="mixed-whole-input" placeholder="صحیح" class="w-20 h-14 px-2 rounded-xl border-2 border-amber-300 focus:border-purple-500 focus:outline-none text-center text-xl font-black text-purple-950" />
+              <div class="flex flex-col items-center gap-1.5">
+                <input type="text" id="mixed-num-input" placeholder="صورت" class="w-20 px-2 py-1 rounded-lg border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-center text-base font-black text-purple-950" />
+                <div class="w-24 h-1 bg-purple-700 rounded-full"></div>
+                <input type="text" id="mixed-den-input" placeholder="مخرج" class="w-20 px-2 py-1 rounded-lg border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-center text-base font-black text-purple-950" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- پیام راهنمای مهربان در صورت پاسخ اشتباه -->
+        <div id="wrong-feedback" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 text-xs sm:text-sm text-rose-800 font-bold flex items-center gap-2 pop-in">
+          <span class="text-xl">🌸</span>
+          <span id="wrong-feedback-text"></span>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button onclick="checkAnswer()" class="btn-dream w-full sm:w-auto px-8 py-3 rounded-2xl font-black text-base flex items-center justify-center gap-2">
+            <span>بررسی پاسخ</span>
+            <span>🌟</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ۳. صفحه پایان سرزمین / پایان کل ماجراجویی -->
+    <section id="land-complete-screen" class="hidden min-h-[76vh] flex items-center justify-center">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-9 max-w-xl w-full text-center pop-in space-y-5">
+        <div id="complete-emoji" class="text-6xl float-anim">🏆</div>
+        <h2 id="complete-title" class="text-2xl sm:text-3xl font-black text-purple-950"></h2>
+        <p id="complete-desc" class="text-xs sm:text-sm text-purple-900 leading-relaxed font-medium"></p>
+
+        <div class="grid grid-cols-2 gap-3 bg-pink-50/90 p-3.5 rounded-2xl border border-pink-200">
+          <div class="bg-white p-3 rounded-xl">
+            <div class="text-[11px] text-pink-600 font-bold">امتیاز کل ذخیره‌شده</div>
+            <div id="complete-score" class="text-xl font-black text-purple-950 mt-0.5">۰</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl">
+            <div class="text-[11px] text-pink-600 font-bold">زمان این سرزمین</div>
+            <div id="complete-time" class="text-xl font-black text-purple-950 mt-0.5" dir="ltr">00:00</div>
+          </div>
+        </div>
+
+        <button id="next-land-btn" onclick="goToNextLand()" class="btn-dream w-full py-3.5 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2">
+          <span>ادامه ماجراجویی ✨</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مودال تبریک پاسخ درست -->
+  <div id="congrats-modal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-white rounded-[2rem] p-6 sm:p-7 max-w-md w-full text-center border-4 border-pink-300 pop-in space-y-3.5">
+      <div id="congrats-emoji" class="text-5xl animate-bounce">🎉</div>
+      <h3 id="congrats-title" class="text-xl font-black text-pink-600"></h3>
+      <p id="congrats-text" class="text-xs sm:text-sm text-purple-900 font-bold leading-relaxed"></p>
+      <div id="congrats-points" class="inline-block bg-amber-100 border border-amber-300 text-amber-950 font-black px-4 py-1 rounded-full text-xs sm:text-sm"></div>
+      <div class="pt-1">
+        <button onclick="afterCongrats()" class="btn-dream w-full py-3 rounded-2xl font-black text-base">
+          ادامه بده ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال کارگاه ساخت و خرید جادویی (با رسیدن به هر ۱۰۰ امتیاز) -->
+  <div id="workshop-modal" class="hidden fixed inset-0 z-50 bg-purple-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-white rounded-[2rem] p-6 sm:p-7 max-w-md w-full text-center border-4 border-amber-300 pop-in space-y-3.5">
+      <span class="inline-block bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-full">🪄 کارگاه ساخت و خرید جادویی</span>
+      <div id="workshop-icon" class="text-6xl float-anim">✂️</div>
+      <h3 id="workshop-title" class="text-xl font-black text-purple-950"></h3>
+      <p id="workshop-desc" class="text-xs sm:text-sm text-purple-900 leading-relaxed font-medium"></p>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-[11px] font-extrabold text-emerald-800">
+        💎 از امتیاز کل تو کم نمی‌شود و به کوله‌پشتی گنج‌ها اضافه می‌شود!
+      </div>
+      <button id="workshop-btn" onclick="claimWorkshopItem()" class="btn-dream w-full py-3 rounded-2xl font-black text-base">
+        بساز و ادامه بده ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- مودال کوله‌پشتی گنج‌ها -->
+  <div id="backpack-modal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-white rounded-[2rem] p-6 max-w-lg w-full text-center border-2 border-emerald-300 pop-in space-y-4">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-2.5">
+        <h3 class="text-base sm:text-lg font-black text-purple-950">🎒 کوله‌پشتی گنج‌های <span id="bag-modal-name"></span></h3>
+        <button onclick="document.getElementById('backpack-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-pink-100 text-pink-800 font-black">✕</button>
+      </div>
+      <div id="bag-modal-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-h-[60vh] overflow-y-auto p-1"></div>
+    </div>
+  </div>
+
+  <!-- مودال ویرایش نام -->
+  <div id="edit-name-modal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-white rounded-3xl p-6 max-w-sm w-full text-center border-2 border-pink-300 pop-in space-y-4">
+      <h4 class="text-base font-black text-purple-950">👑 تغییر نام قهرمان</h4>
+      <input type="text" id="edit-name-input" maxlength="24" class="w-full px-4 py-2.5 rounded-xl border-2 border-pink-300 focus:border-purple-500 focus:outline-none text-center font-bold text-purple-950" />
+      <div class="flex gap-2">
+        <button onclick="saveEditedName()" class="btn-dream flex-1 py-2.5 rounded-xl font-black text-sm">ذخیره</button>
+        <button onclick="document.getElementById('edit-name-modal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================
+    // توابع سازنده SVG اختصاصی برای سوالات و شخصیت‌ها
+    // ========================================================
+    function svgMatchTriangles() {
+      return `<svg viewBox="0 0 360 95" class="w-full max-w-md h-24">
+        <g transform="translate(15,15)">
+          <polygon points="30,5 5,55 55,55" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="30" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">شکل اول (۳)</text>
+        </g>
+        <g transform="translate(105,15)">
+          <polygon points="30,5 5,55 55,55" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="30,5 80,5 55,55" fill="none" stroke="#a855f7" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="42" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">شکل دوم (۵)</text>
+        </g>
+        <g transform="translate(215,15)">
+          <polygon points="30,5 5,55 55,55" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="30,5 80,5 55,55" fill="none" stroke="#a855f7" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="80,5 55,55 105,55" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="55" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">شکل سوم (۷)</text>
+        </g>
+      </svg>`;
+    }
+
+    function svgAbacus() {
+      const cols = [
+        { label: "صدگان هزار", count: 3, color: "#ec4899", grp: "هزار" },
+        { label: "دهگان هزار", count: 0, color: "#ec4899", grp: "هزار" },
+        { label: "یکان هزار", count: 5, color: "#ec4899", grp: "هزار" },
+        { label: "صدگان", count: 2, color: "#8b5cf6", grp: "یکی" },
+        { label: "دهگان", count: 0, color: "#8b5cf6", grp: "یکی" },
+        { label: "یکان", count: 4, color: "#8b5cf6", grp: "یکی" }
+      ];
+      let rods = "";
+      cols.forEach((c, idx) => {
+        const x = 35 + idx * 58;
+        rods += `<line x1="${x}" y1="20" x2="${x}" y2="105" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>`;
+        for (let b = 0; b < c.count; b++) {
+          const cy = 96 - b * 14;
+          rods += `<ellipse cx="${x}" cy="${cy}" rx="14" ry="6" fill="${c.color}" stroke="#ffffff" stroke-width="1.5"/>`;
+        }
+        rods += `<text x="${x}" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="#4a1d48">${c.label}</text>`;
+      });
+      return `<svg viewBox="0 0 365 138" class="w-full max-w-md h-32">
+        <rect x="10" y="105" width="170" height="8" rx="4" fill="#f472b6"/>
+        <rect x="186" y="105" width="170" height="8" rx="4" fill="#a855f7"/>
+        ${rods}
+      </svg>`;
+    }
+
+    function svgMachine() {
+      return `<svg viewBox="0 0 360 95" class="w-full max-w-md h-24">
+        <rect x="15" y="28" width="46" height="36" rx="10" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5"/>
+        <text x="38" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#831843">۷</text>
+        <path d="M64 46 L86 46" stroke="#ec4899" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="90" y="22" width="68" height="48" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="124" y="51" text-anchor="middle" font-size="15" font-weight="900" fill="#581c87" dir="ltr">× ۳</text>
+        <path d="M161 46 L183 46" stroke="#9333ea" stroke-width="3"/>
+        <rect x="187" y="22" width="68" height="48" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="221" y="51" text-anchor="middle" font-size="15" font-weight="900" fill="#78350f" dir="ltr">- ۲</text>
+        <path d="M258 46 L280 46" stroke="#f59e0b" stroke-width="3"/>
+        <rect x="284" y="28" width="54" height="36" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>
+        <text x="311" y="51" text-anchor="middle" font-size="16" font-weight="900" fill="#065f46">؟</text>
+      </svg>`;
+    }
+
+    function svgSquarePattern() {
+      return `<svg viewBox="0 0 360 95" class="w-full max-w-md h-24">
+        <!-- شکل ۱: ۴ مربع -->
+        <g transform="translate(25,15)">
+          <rect x="0" y="0" width="16" height="16" fill="#f472b6" stroke="#fff"/>
+          <rect x="16" y="0" width="16" height="16" fill="#fbcfe8" stroke="#ec4899"/>
+          <rect x="16" y="16" width="16" height="16" fill="#fbcfe8" stroke="#ec4899"/>
+          <rect x="16" y="32" width="16" height="16" fill="#fbcfe8" stroke="#ec4899"/>
+          <text x="16" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#701a75">شکل اول (۴)</text>
+        </g>
+        <!-- شکل ۲: ۷ مربع -->
+        <g transform="translate(120,15)">
+          <rect x="0" y="0" width="16" height="16" fill="#f472b6" stroke="#fff"/>
+          <rect x="16" y="0" width="16" height="16" fill="#e9d5ff" stroke="#9333ea"/>
+          <rect x="32" y="0" width="16" height="16" fill="#e9d5ff" stroke="#9333ea"/>
+          <rect x="16" y="16" width="16" height="16" fill="#e9d5ff" stroke="#9333ea"/>
+          <rect x="32" y="16" width="16" height="16" fill="#e9d5ff" stroke="#9333ea"/>
+          <rect x="16" y="32" width="16" height="16" fill="#e9d5ff" stroke="#9333ea"/>
+          <rect x="32" y="32" width="16" height="16" fill="#e9d5ff" stroke="#9333ea"/>
+          <text x="24" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#701a75">شکل دوم (۷)</text>
+        </g>
+        <!-- شکل ۳: ۱۰ مربع -->
+        <g transform="translate(230,15)">
+          <rect x="0" y="0" width="16" height="16" fill="#f472b6" stroke="#fff"/>
+          <rect x="16" y="0" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="32" y="0" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="48" y="0" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="16" y="16" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="32" y="16" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="48" y="16" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="16" y="32" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="32" y="32" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <rect x="48" y="32" width="16" height="16" fill="#fde68a" stroke="#d97706"/>
+          <text x="32" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#701a75">شکل سوم (۱۰)</text>
+        </g>
+      </svg>`;
+    }
+
+    function svgBanknotes() {
+      return `<svg viewBox="0 0 360 95" class="w-full max-w-md h-24">
+        <rect x="12" y="20" width="115" height="52" rx="8" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+        <text x="69" y="43" text-anchor="middle" font-size="11" font-weight="900" fill="#831843">چک‌پول</text>
+        <text x="69" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#831843">۵۰۰,۰۰۰ ریال</text>
+
+        <text x="142" y="52" text-anchor="middle" font-size="18" font-weight="900" fill="#701a75">+</text>
+
+        <rect x="158" y="12" width="95" height="44" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+        <rect x="172" y="24" width="95" height="44" rx="7" fill="#a7f3d0" stroke="#059669" stroke-width="1.8"/>
+        <rect x="186" y="36" width="95" height="44" rx="7" fill="#6ee7b7" stroke="#059669" stroke-width="2"/>
+        <text x="233" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#064e3b">۳ تا ۱۰۰,۰۰۰ ریالی</text>
+      </svg>`;
+    }
+
+    function svgPie5of8() {
+      const cx = 60, cy = 55, r = 44;
+      let slices = "";
+      for (let i = 0; i < 8; i++) {
+        const a1 = (i * 45 - 90) * Math.PI / 180;
+        const a2 = ((i + 1) * 45 - 90) * Math.PI / 180;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const fill = i < 5 ? "#f472b6" : "#ffffff";
+        slices += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z" fill="${fill}" stroke="#831843" stroke-width="2"/>`;
+      }
+      return `<svg viewBox="0 0 120 110" class="w-28 h-28">${slices}</svg>`;
+    }
+
+    function svgMixedCircles() {
+      return `<svg viewBox="0 0 300 95" class="w-full max-w-sm h-24">
+        <circle cx="55" cy="48" r="36" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5"/>
+        <line x1="19" y1="48" x2="91" y2="48" stroke="#6b21a8" stroke-width="1.5"/>
+        <line x1="55" y1="12" x2="55" y2="84" stroke="#6b21a8" stroke-width="1.5"/>
+
+        <circle cx="150" cy="48" r="36" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5"/>
+        <line x1="114" y1="48" x2="186" y2="48" stroke="#6b21a8" stroke-width="1.5"/>
+        <line x1="150" y1="12" x2="150" y2="84" stroke="#6b21a8" stroke-width="1.5"/>
+
+        <circle cx="245" cy="48" r="36" fill="#ffffff" stroke="#6b21a8" stroke-width="2.5"/>
+        <path d="M245,48 L245,12 A36,36 0 1,1 209,48 Z" fill="#c084fc"/>
+        <line x1="209" y1="48" x2="281" y2="48" stroke="#6b21a8" stroke-width="1.5"/>
+        <line x1="245" y1="12" x2="245" y2="84" stroke="#6b21a8" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function svgCakeStrip10() {
+      let rects = "";
+      for (let i = 0; i < 10; i++) {
+        let fill = "#ffffff";
+        if (i < 3) fill = "#f472b6"; // سارا
+        else if (i < 7) fill = "#c084fc"; // مینا
+        rects += `<rect x="${15 + i * 32}" y="20" width="32" height="36" fill="${fill}" stroke="#701a75" stroke-width="2"/>`;
+      }
+      return `<svg viewBox="0 0 350 82" class="w-full max-w-md h-20">
+        ${rects}
+        <text x="63" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#be185d">سارا (۳/۱۰)</text>
+        <text x="175" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#7e22ce">مینا (۴/۱۰)</text>
+        <text x="287" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">باقی‌مانده؟</text>
+      </svg>`;
+    }
+
+    function svg24Stars() {
+      let items = "";
+      for (let col = 0; col < 8; col++) {
+        const x = 18 + col * 42;
+        const selected = col < 3;
+        items += `<rect x="${x}" y="12" width="32" height="72" rx="10" fill="${selected ? '#fef08a' : '#f8fafc'}" stroke="${selected ? '#eab308' : '#cbd5e1'}" stroke-width="2"/>`;
+        for (let row = 0; row < 3; row++) {
+          items += `<text x="${x + 16}" y="${33 + row * 21}" text-anchor="middle" font-size="14">${selected ? '⭐' : '☆'}</text>`;
+        }
+      }
+      return `<svg viewBox="0 0 365 96" class="w-full max-w-md h-24">${items}</svg>`;
+    }
+
+    function svgFractionAddBar() {
+      let top = "", bot = "";
+      for (let i = 0; i < 6; i++) {
+        top += `<rect x="${20 + i * 48}" y="12" width="48" height="26" fill="${i < 3 ? '#f472b6' : '#fff'}" stroke="#831843" stroke-width="1.8"/>`;
+        bot += `<rect x="${20 + i * 48}" y="48" width="48" height="26" fill="${i === 3 ? '#c084fc' : '#fff'}" stroke="#831843" stroke-width="1.8"/>`;
+      }
+      return `<svg viewBox="0 0 330 86" class="w-full max-w-sm h-20">
+        ${top}
+        ${bot}
+      </svg>`;
+    }
+
+    function svgCupsPitcher() {
+      return `<svg viewBox="0 0 350 85" class="w-full max-w-md h-20">
+        <text x="65" y="42" text-anchor="middle" font-size="18">🥃🥃🥃 = 🥛</text>
+        <text x="65" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#701a75">۳ استکان = ۱ لیوان</text>
+        <line x1="160" y1="15" x2="160" y2="72" stroke="#fbcfe8" stroke-width="2"/>
+        <text x="255" y="42" text-anchor="middle" font-size="16">🥛🥛🥛🥛🥛 = 🫗</text>
+        <text x="255" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#701a75">۵ لیوان = ۱ پارچ</text>
+      </svg>`;
+    }
+
+    function svgGrid18() {
+      let cells = "";
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 6; c++) {
+          cells += `<rect x="${70 + c * 32}" y="${12 + r * 22}" width="32" height="22" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 330 88" class="w-full max-w-sm h-20">${cells}</svg>`;
+    }
+
+    function svgArea12x16() {
+      return `<svg viewBox="0 0 320 125" class="w-full max-w-sm h-28">
+        <text x="125" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۱۰</text>
+        <text x="215" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۶</text>
+        <text x="58" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۱۰</text>
+        <text x="58" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#be185d">۲</text>
+
+        <rect x="75" y="24" width="100" height="54" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+        <text x="125" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87" dir="ltr">۱۰ × ۱۰</text>
+
+        <rect x="175" y="24" width="80" height="54" fill="#fae8ff" stroke="#7e22ce" stroke-width="2"/>
+        <text x="215" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87" dir="ltr">۱۰ × ۶</text>
+
+        <rect x="75" y="78" width="100" height="34" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+        <text x="125" y="99" text-anchor="middle" font-size="13" font-weight="black" fill="#9d174d" dir="ltr">۲ × ۱۰</text>
+
+        <rect x="175" y="78" width="80" height="34" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+        <text x="215" y="99" text-anchor="middle" font-size="13" font-weight="black" fill="#9d174d" dir="ltr">۲ × ۶</text>
+      </svg>`;
+    }
+
+    function svgSquare20x20() {
+      return `<svg viewBox="0 0 280 115" class="w-full max-w-xs h-28">
+        <text x="140" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۲۰</text>
+        <text x="72" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۲۰</text>
+        <rect x="90" y="22" width="100" height="80" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <line x1="140" y1="22" x2="140" y2="102" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="90" y1="62" x2="190" y2="62" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="115" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">۱۰۰</text>
+        <text x="165" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">۱۰۰</text>
+        <text x="115" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">۱۰۰</text>
+        <text x="165" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">۱۰۰</text>
+      </svg>`;
+    }
+
+    function svgArea25x13() {
+      return `<svg viewBox="0 0 320 125" class="w-full max-w-sm h-28">
+        <text x="130" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۲۰</text>
+        <text x="220" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۵</text>
+        <text x="58" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۱۰</text>
+        <text x="58" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#701a75">۳</text>
+
+        <rect x="75" y="24" width="110" height="54" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        <text x="130" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46" dir="ltr">۱۰ × ۲۰</text>
+
+        <rect x="185" y="24" width="70" height="54" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="220" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e" dir="ltr">۱۰ × ۵</text>
+
+        <rect x="75" y="78" width="110" height="34" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+        <text x="130" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d" dir="ltr">۳ × ۲۰</text>
+
+        <rect x="185" y="78" width="70" height="34" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+        <text x="220" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87" dir="ltr">۳ × ۵</text>
+      </svg>`;
+    }
+
+    function svgStarPacks() {
+      return `<svg viewBox="0 0 320 75" class="w-full max-w-sm h-16">
+        <rect x="20" y="14" width="280" height="46" rx="14" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+        <text x="160" y="43" text-anchor="middle" font-size="14" font-weight="900" fill="#854d0e">✨ ۱۶ بسته × ۱۴ ستاره درخشنده ✨</text>
+      </svg>`;
+    }
+
+    const LAND_SVGS = [
+      `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#ffe4e6" stroke="#f472b6" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="42">🌸</text></svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#f3e8ff" stroke="#c084fc" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="42">🧁</text></svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#fef9c3" stroke="#f59e0b" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="42">🌟</text></svg>`
+    ];
+
+    const BOSS_SVGS = [
+      `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="42">🧚‍♀️</text></svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="42">🧸</text></svg>`,
+      `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#d1fae5" stroke="#10b981" stroke-width="3"/><text x="50" y="62" text-anchor="middle" font-size="42">🐉</text></svg>`
+    ];
+
+    function F(n, d) {
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+
+    // ========================================================
+    // داده‌های ۳ سرزمین و ۳۰ سوال دقیق (بدون ارجاع به کتاب)
+    // ========================================================
+    const LANDS = [
+      {
+        id: 0,
+        themeClass: "land-0",
+        title: "🌸 سرزمین اول: باغ اسرارآمیز شکوفه‌ها",
+        goals: [
+          {
+            threshold: 100,
+            icon: "✂️",
+            name: "قیچی طلایی باغبانی",
+            btnLabel: "ساخت قیچی طلایی باغبانی ✂️",
+            desc: "آفرین {name} جون! ۱۰۰ امتیاز جمع کردی و حالا «قیچی طلایی باغبانی» ساخته شد تا باهاش گلبرگ‌های نقره‌ای رو بچینی و آبپاش رنگین‌کمانی رو بخری!"
+          },
+          {
+            threshold: 200,
+            icon: "🚿🌈",
+            name: "آبپاش رنگین‌کمانی",
+            btnLabel: "خرید آبپاش رنگین‌کمانی 🚿🌈",
+            desc: "فوق‌العاده‌ای {name} عزیز! با کمک قیچی طلایی و ۲۰۰ امتیاز، حالا «آبپاش رنگین‌کمانی» رو خریدی تا بتونی نهال ستاره‌ای آرزوها رو آبیاری کنی!"
+          },
+          {
+            threshold: 300,
+            icon: "🌱⭐",
+            name: "نهال ستاره‌ای آرزوها",
+            btnLabel: "پرورش نهال ستاره‌ای آرزوها 🌱⭐",
+            desc: "هورا {name} قهرمان! با آبپاش رنگین‌کمانی و ۳۰۰ امتیاز، گنج بزرگ باغ یعنی «نهال ستاره‌ای آرزوها» شکوفه داد و با پری گل‌ناز دوست شدی!"
+          }
+        ],
+        boss: {
+          name: "پری گل‌ناز (نگهبان مهربان باغ شکوفه‌ها)",
+          dialogue: "سلام {name} باهوش! چه نهالِ ستاره‌ای زیبایی پرورش دادی! این معمای نهایی ماشین جادویی رو حل کن تا دوست همیشگی باغ بشی!"
+        },
+        questions: [
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت قیچی طلایی (تا ۱۰۰ امتیاز)",
+            layerStory: "دروازه باغ شکوفه‌ها با کشف الگوی مثلث‌ها باز می‌شود!",
+            text: "در الگوی مثلث‌های چسبیده با چوب‌کبریت زیر، شکل اول ۳، شکل دوم ۵ و شکل سوم ۷ چوب‌کبریت دارد. شکل پنجم با چند چوب‌کبریت ساخته می‌شود؟",
+            visual: svgMatchTriangles(),
+            options: ["۹ چوب‌کبریت", "۱۱ چوب‌کبریت", "۱۳ چوب‌کبریت", "۱۵ چوب‌کبریت"],
+            correctIndex: 1,
+            hint: "در هر مرحله ۲ چوب‌کبریت اضافه می‌شود: ۳، ۵، ۷، پس شکل چهارم ۹ و شکل پنجم ۱۱ چوب‌کبریت دارد."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت قیچی طلایی (تا ۱۰۰ امتیاز)",
+            layerStory: "روی سنگ‌فرش‌های مسیر قیچی طلایی، یک الگوی عددی حک شده است.",
+            text: "در الگوی عددی «۱ ، ۴ ، ۹ ، ۱۶ ، ۲۵ ، ؟» عدد بعدی چند است؟",
+            answers: ["36"],
+            hint: "به عددهای اضافه‌شده دقت کن: +۳، +۵، +۷، +۹... حالا باید ۱۱ واحد به ۲۵ اضافه کنی!"
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت قیچی طلایی (تا ۱۰۰ امتیاز)",
+            layerStory: "چرتکه جادویی کنار کارگاه باغبانی رمز باز شدن قفل را نشان می‌دهد.",
+            text: "چرتکه ۶ ستونه‌ی زیر چه عددی را نشان می‌دهد؟",
+            visual: svgAbacus(),
+            options: ["۳۵۰,۲۰۴", "۳۰۵,۲۴۰", "۳۰۵,۲۰۴", "۳۵,۲۰۴"],
+            correctIndex: 2,
+            hint: "طبقه هزار ۳ صدگان، ۰ دهگان و ۵ یکان دارد (۳۰۵ هزار) و طبقه یکی ۲ صدگان، ۰ دهگان و ۴ یکان دارد."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید آبپاش رنگین‌کمانی (تا ۲۰۰ امتیاز)",
+            layerStory: "با قیچی طلایی وارد گلخانه ابری شدی تا آبپاش رنگین‌کمانی را به دست آوری!",
+            text: "کوچک‌ترین عدد ۶ رقمی بدون تکرار رقم‌ها کدام است؟",
+            answers: ["102345"],
+            hint: "شش رقم کوچک ۰ تا ۵ را بردار؛ چون عدد با صفر شروع نمی‌شود، اول ۱ و بلافاصله بعدش ۰ را بگذار."
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید آبپاش رنگین‌کمانی (تا ۲۰۰ امتیاز)",
+            layerStory: "ماشین ورودی-خروجی باغبانی دانه‌های جادویی را می‌شمارد.",
+            text: "اگر عدد ۷ وارد ماشین ورودی-خروجی زیر شود، چه عددی از آن خارج می‌شود؟",
+            visual: svgMachine(),
+            options: ["۱۹", "۲۱", "۱۵", "۲۳"],
+            correctIndex: 0,
+            hint: "ابتدا ۷ را در ۳ ضرب کن (۲۱) و سپس ۲ واحد از آن کم کن."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید آبپاش رنگین‌کمانی (تا ۲۰۰ امتیاز)",
+            layerStory: "مخزن آبپاش رنگین‌کمانی با جمع درستِ این دو عدد پر می‌شود!",
+            text: "حاصل جمع «۹۹۸,۵۰۰ + ۱,۵۰۰» چند می‌شود؟",
+            answers: ["1000000"],
+            hint: "۵۰۰ با ۱,۵۰۰ می‌شود ۲,۰۰۰؛ حالا ۲,۰۰۰ را به ۹۹۸,۰۰۰ اضافه کن تا به یک میلیون برسی!"
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه سوم: مسیر نهال ستاره‌ای آرزوها (تا ۳۰۰ امتیاز)",
+            layerStory: "به باغچه مرکزی رسیدی! با حل این سه معما، نهال ستاره‌ای شکوفه می‌دهد.",
+            text: "در الگوی مربع‌های رنگی زیر، شکل اول ۴ مربع، شکل دوم ۷ مربع و شکل سوم ۱۰ مربع دارد. شکل چهارم چند مربع دارد؟",
+            visual: svgSquarePattern(),
+            options: ["۱۲ مربع", "۱۳ مربع", "۱۴ مربع", "۱۵ مربع"],
+            correctIndex: 1,
+            hint: "در هر مرحله یک ستون ۳ تایی اضافه می‌شود (۴، ۷، ۱۰...)؛ پس ۳ تا به ۱۰ اضافه کن."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه سوم: مسیر نهال ستاره‌ای آرزوها (تا ۳۰۰ امتیاز)",
+            layerStory: "برای خرید خاک ستاره‌ای باید مبلغ اسکناس‌ها را به تومان حساب کنی.",
+            text: "یک چک‌پول ۵۰۰,۰۰۰ ریالی و سه اسکناس ۱۰۰,۰۰۰ ریالی روی هم چند «تومان» می‌شوند؟",
+            visual: svgBanknotes(),
+            answers: ["80000"],
+            hint: "روی هم ۸۰۰,۰۰۰ ریال می‌شود؛ برای تبدیل ریال به تومان یک صفر آن را بردار."
+          },
+          {
+            type: "mcq", points: 20,
+            layerName: "🧅 لایه سوم: مسیر نهال ستاره‌ای آرزوها (تا ۳۰۰ امتیاز)",
+            layerStory: "آخرین سوال قبل از دیدار با پری گل‌ناز!",
+            text: "اگر ظرفیت هر ورزشگاه ۱۰۰,۰۰۰ نفر باشد، ۱,۰۰۰,۰۰۰ نفر در چند ورزشگاه جا می‌شوند؟",
+            options: ["۱۰۰ ورزشگاه", "۱۰ ورزشگاه", "۱,۰۰۰ ورزشگاه", "۵ ورزشگاه"],
+            correctIndex: 1,
+            hint: "هر ۱۰ تا صد هزار تا برابر با یک میلیون است."
+          },
+          {
+            type: "desc-num", isBoss: true, points: 40,
+            layerName: "💖 نگهبان مهربان باغ شکوفه‌ها",
+            layerStory: "پری گل‌ناز با لبخند منتظر پاسخ توست تا نهال ستاره‌ای را به نامت ثبت کند!",
+            text: "پری گل‌ناز می‌پرسد: ماشین جادویی روی عدد ۴ ابتدا ضرب در ۵ و سپس جمع با ۱۲ انجام می‌دهد؛ خروجی چند است؟",
+            answers: ["32"],
+            hint: "ابتدا ۴ × ۵ را حساب کن (۲۰) و سپس ۱۲ واحد به آن اضافه کن."
+          }
+        ]
+      },
+      {
+        id: 1,
+        themeClass: "land-1",
+        title: "🧁 سرزمین دوم: قصر شیرینی‌پزی رنگین‌کمان",
+        goals: [
+          {
+            threshold: 400,
+            icon: "🥄✨",
+            name: "همزن جادویی ستاره‌ای",
+            btnLabel: "ساخت همزن جادویی ستاره‌ای 🥄✨",
+            desc: "عالی بودی {name} جان! امتیازت به ۴۰۰ رسید و «همزن جادویی ستاره‌ای» رو ساختی تا باهاش خامه رنگین‌کمان بزنی و قالب کیک بلورین رو بخری!"
+          },
+          {
+            threshold: 500,
+            icon: "🍮💎",
+            name: "قالب کیک بلورین",
+            btnLabel: "خرید قالب کیک بلورین 🍮💎",
+            desc: "محشری {name} هنرمند! با کمک همزن جادویی و ۵۰۰ امتیاز، حالا «قالب کیک بلورین» رو خریدی تا کیک بزرگ دوستی رو آماده کنیم!"
+          },
+          {
+            threshold: 600,
+            icon: "🎂🌈",
+            name: "کیک بزرگ دوستی و جشن",
+            btnLabel: "تزئین کیک بزرگ دوستی و جشن 🎂🌈",
+            desc: "هورا {name} قهرمان! با ۶۰۰ امتیاز، گنج خوشمزه‌ی قصر یعنی «کیک بزرگ دوستی و جشن» آماده شد و خرس تدی عاشقش شد!"
+          }
+        ],
+        boss: {
+          name: "خرس تدی (نگهبان مهربان قصر شیرینی‌پزی)",
+          dialogue: "به‌به {name} عزیز! چه کیکِ رنگین‌کمانِ خوشمزه‌ای پختی! بیا این معمای آخر رو با هم حل کنیم تا جشن بزرگ قصر شروع بشه!"
+        },
+        questions: [
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت همزن جادویی (تا ۴۰۰ امتیاز)",
+            layerStory: "در تالار کیک‌های میوه‌ای باید سهم رنگی‌نشده را پیدا کنی.",
+            text: "در شکل دایره‌ای زیر که به ۸ قسمت مساوی تقسیم شده، چه کسری از شکل رنگی «نشده» است؟",
+            visual: svgPie5of8(),
+            options: [F("۵","۸"), F("۳","۸"), F("۳","۵"), F("۱","۸")],
+            correctIndex: 1,
+            hint: "کل دایره ۸ قسمت است و ۵ قسمت آن رنگی شده؛ پس ۳ قسمت سفید باقی مانده است."
+          },
+          {
+            type: "desc-mixed", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت همزن جادویی (تا ۴۰۰ امتیاز)",
+            layerStory: "شیرینی‌پز قصر مقدار خامه مورد نیاز را با این شکل نشان داده است.",
+            text: "عدد مخلوط مربوط به شکل زیر (دو دایره کامل و بخشی از دایره سوم) را بنویس.",
+            visual: svgMixedCircles(),
+            mixedAnswer: [2, 3, 4],
+            hint: "۲ دایره کامل رنگی شده (عدد صحیح ۲) و از دایره سوم ۳ قسمت از ۴ قسمت رنگی است."
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت همزن جادویی (تا ۴۰۰ امتیاز)",
+            layerStory: "برای انتخاب قاشق اندازه‌گیری درست، این دو کسر را مقایسه کن.",
+            text: `کدام مقایسه بین دو کسر ${F("۱","۱۲")} و ${F("۱","۹")} درست است؟`,
+            options: [
+              `${F("۱","۱۲")} بزرگ‌تر از ${F("۱","۹")} است`,
+              `${F("۱","۱۲")} کوچک‌تر از ${F("۱","۹")} است`,
+              `هر دو کسر با هم مساوی هستند`,
+              `نمی‌توان مقایسه کرد`
+            ],
+            correctIndex: 1,
+            hint: "وقتی صورت‌ها برابرند (هر دو ۱)، کسری که مخرج بزرگ‌تری دارد (۱۲) کوچک‌تر است!"
+          },
+          {
+            type: "desc-frac", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید قالب کیک بلورین (تا ۵۰۰ امتیاز)",
+            layerStory: "همزن جادویی آماده‌ست! حالا برای خرید قالب کیک بلورین این معما را حل کن.",
+            text: `از یک کیک ۱۰ قسمتی، سارا ${F("۳","۱۰")} و مینا ${F("۴","۱۰")} را خوردند؛ چه کسری از کیک باقی مانده است؟`,
+            visual: svgCakeStrip10(),
+            validFractions: [[3, 10]],
+            hint: "روی هم ۷/۱۰ کیک خورده شده است؛ از ۱۰/۱۰ کم کن تا باقی‌مانده به دست آید."
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید قالب کیک بلورین (تا ۵۰۰ امتیاز)",
+            layerStory: "شیرینی‌های ستاره‌ای را در ۸ بسته ۳ تایی چیده‌ایم.",
+            text: `اگر ${F("۳","۸")} از ۲۴ دانش‌آموز در جشن شیرینی‌پزی شرکت کنند، چند نفر شرکت کرده‌اند؟`,
+            visual: svg24Stars(),
+            options: ["۸ نفر", "۹ نفر", "۱۲ نفر", "۶ نفر"],
+            correctIndex: 1,
+            hint: "۲۴ را به ۸ دسته مساوی تقسیم کن (هر دسته ۳ نفر) و ۳ دسته از آن را بردار (۳ × ۳)."
+          },
+          {
+            type: "desc-frac", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید قالب کیک بلورین (تا ۵۰۰ امتیاز)",
+            layerStory: "دستور پخت کیک بلورین نیاز به ساده کردن این کسر دارد.",
+            text: `کسر ${F("۱۲","۱۸")} را به ساده‌ترین صورت بنویس.`,
+            validFractions: [[2, 3]],
+            hint: "هم صورت (۱۲) و هم مخرج (۱۸) بر عدد ۶ بخش‌پذیرند؛ هر دو را بر ۶ تقسیم کن!"
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه سوم: مسیر کیک بزرگ دوستی و جشن (تا ۶۰۰ امتیاز)",
+            layerStory: "قالب بلورین آماده است! حالا مواد کیک بزرگ دوستی را ترکیب می‌کنیم.",
+            text: `با توجه به شکل، حاصل جمع ${F("۱","۲")} + ${F("۱","۶")} کدام است؟`,
+            visual: svgFractionAddBar(),
+            options: [F("۲","۸"), F("۴","۶"), F("۲","۶"), F("۵","۶")],
+            correctIndex: 1,
+            hint: "کسر ۱/۲ برابر با ۳/۶ است؛ حالا ۳/۶ را با ۱/۶ جمع کن."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه سوم: مسیر کیک بزرگ دوستی و جشن (تا ۶۰۰ امتیاز)",
+            layerStory: "برای شربتِ جشنِ کیک بزرگ، باید گنجایش پارچ را حساب کنی.",
+            text: "با ۳ استکان یک لیوان و با ۵ لیوان یک پارچ پر می‌شود؛ یک پارچ چند استکان آب جا می‌گیرد؟",
+            visual: svgCupsPitcher(),
+            answers: ["15"],
+            hint: "هر لیوان ۳ استکان است؛ پس ۵ لیوان برابر است با ۵ × ۳ استکان."
+          },
+          {
+            type: "mcq", points: 20,
+            layerName: "🧅 لایه سوم: مسیر کیک بزرگ دوستی و جشن (تا ۶۰۰ امتیاز)",
+            layerStory: "آخرین سوال قبل از دیدار با خرس تدی مهربان!",
+            text: `حاصل ضرب «۴ × ${F("۲","۹")}» کدام است؟`,
+            options: [F("۸","۳۶"), F("۸","۹"), F("۶","۹"), F("۲","۳۶")],
+            correctIndex: 1,
+            hint: "در ضرب عدد در کسر، فقط عدد را در صورت کسر ضرب می‌کنیم (۴ × ۲) و مخرج ثابت می‌ماند."
+          },
+          {
+            type: "desc-num", isBoss: true, points: 40,
+            layerName: "💖 نگهبان مهربان قصر شیرینی‌پزی",
+            layerStory: "خرس تدی با کلاه سرآشپزی منتظر پاسخ توست!",
+            text: `خرس تدی می‌پرسد: مجموع «نصفِ ۱۲»، «رُبعِ ۲۰» و «خُمسِ ۱۵» چند می‌شود؟`,
+            answers: ["14"],
+            hint: "نصف ۱۲ می‌شود ۶، ربع ۲۰ (۲۰÷۴) می‌شود ۵ و خمس ۱۵ (۱۵÷۵) می‌شود ۳؛ حالا ۶ + ۵ + ۳ را جمع کن!"
+          }
+        ]
+      },
+      {
+        id: 2,
+        themeClass: "land-2",
+        title: "🌟 سرزمین سوم: جزیره ستاره‌های آرزو",
+        goals: [
+          {
+            threshold: 700,
+            icon: "🧭✨",
+            name: "قطب‌نمای ستاره‌ای",
+            btnLabel: "ساخت قطب‌نمای ستاره‌ای 🧭✨",
+            desc: "آفرین {name} کاشف! امتیازت به ۷۰۰ رسید و «قطب‌نمای ستاره‌ای» ساخته شد تا مسیر رصدخانه بلورین رو نشونت بده!"
+          },
+          {
+            threshold: 800,
+            icon: "🔭💎",
+            name: "تلسکوپ بلورین",
+            btnLabel: "خرید تلسکوپ بلورین 🔭💎",
+            desc: "بی‌نظیری {name} عزیز! با کمک قطب‌نما و ۸۰۰ امتیاز، حالا «تلسکوپ بلورین» رو خریدی تا درخشان‌ترین ستاره آرزوها رو ببینی!"
+          },
+          {
+            threshold: 900,
+            icon: "👑🏆",
+            name: "تاج افتخار قهرمان ریاضی",
+            btnLabel: "دریافت تاج افتخار قهرمان ریاضی 👑🏆",
+            desc: "تبریک بزرگ به تو {name} قهرمان! با ۹۰۰ امتیاز و دوستی با اژدهای مهربان، «تاج افتخار قهرمان ریاضی» رو فتح کردی!"
+          }
+        ],
+        boss: {
+          name: "اژدهای کوچولو پوفی (نگهبان مهربان جزیره ستاره‌ها)",
+          dialogue: "سلام {name} قهرمانِ ریاضی! من پوفی هستم و با نفس ستاره‌ایم جشن بزرگ رو روشن می‌کنم! این ضرب آخر رو حل کن تا تاج افتخار رو روی سرت بذارم!"
+        },
+        questions: [
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت قطب‌نمای ستاره‌ای (تا ۷۰۰ امتیاز)",
+            layerStory: "در ساحل جزیره ستاره‌ها باید تمام حالت‌های چیدن ۱۸ ستاره را پیدا کنی.",
+            text: "با در نظر گرفتن جابه‌جایی (مثلاً ۳×۶ و ۶×۳)، چند ضرب دو عدد طبیعی وجود دارد که حاصلشان ۱۸ شود؟",
+            visual: svgGrid18(),
+            options: ["۳ حالت", "۴ حالت", "۶ حالت", "۸ حالت"],
+            correctIndex: 2,
+            hint: "ضرب‌ها عبارتند از: ۱×۱۸، ۱۸×۱، ۲×۹، ۹×۲، ۳×۶ و ۶×۳ که روی هم ۶ حالت می‌شوند."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت قطب‌نمای ستاره‌ای (تا ۷۰۰ امتیاز)",
+            layerStory: "عقربه قطب‌نما روی بزرگ‌ترین عدد ممکن تنظیم می‌شود.",
+            text: "بزرگ‌ترین عدد یک‌رقمی که به جای مربع در «۴ × □ < ۳۰» قرار می‌گیرد چند است؟",
+            answers: ["7"],
+            hint: "۴ × ۷ می‌شود ۲۸ که از ۳۰ کوچک‌تر است، ولی ۴ × ۸ می‌شود ۳۲ که از ۳۰ بزرگ‌تر است."
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه اول: مسیر ساخت قطب‌نمای ستاره‌ای (تا ۷۰۰ امتیاز)",
+            layerStory: "نقشه جزیره به چهار بخش مستطیلی تقسیم شده است.",
+            text: "در جدول مساحتی «۱۲ × ۱۶» زیر، مجموع مساحت دو قسمت پایین («۲ × ۱۰» و «۲ × ۶») چند است؟",
+            visual: svgArea12x16(),
+            options: ["۲۰", "۱۲", "۳۲", "۱۶۰"],
+            correctIndex: 2,
+            hint: "۲ × ۱۰ می‌شود ۲۰ و ۲ × ۶ می‌شود ۱۲؛ حالا ۲۰ و ۱۲ را با هم جمع کن."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید تلسکوپ بلورین (تا ۸۰۰ امتیاز)",
+            layerStory: "با قطب‌نمای ستاره‌ای به بازارچه رصدخانه رسیدی تا تلسکوپ بلورین را بخری!",
+            text: "به جای مربع چه عددی بگذاریم تا حاصل «۹ × □» به «۵۶» نزدیک‌ترین باشد؟",
+            answers: ["6"],
+            hint: "۹ × ۶ می‌شود ۵۴ (فاصله ۲ تا با ۵۶) و ۹ × ۷ می‌شود ۶۳ (فاصله ۷ تا با ۵۶)."
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید تلسکوپ بلورین (تا ۸۰۰ امتیاز)",
+            layerStory: "عدسی تلسکوپ از شبکه‌ای از مربع‌های کوچک ساخته شده است.",
+            text: "یک مربع بزرگ به ضلع ۲۰، از چند مربع کوچک ۱×۱ درست شده است؟",
+            visual: svgSquare20x20(),
+            options: ["۴۰ مربع", "۲۰۰ مربع", "۴۰۰ مربع", "۸۰ مربع"],
+            correctIndex: 2,
+            hint: "۲۰ × ۲۰ را حساب کن (۲ × ۲ = ۴ و دو صفر جلوی آن)."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه دوم: مسیر خرید تلسکوپ بلورین (تا ۸۰۰ امتیاز)",
+            layerStory: "با جمع چهار قسمت جدول، تلسکوپ بلورین تنظیم می‌شود!",
+            text: "با توجه به جدول مساحتی زیر، حاصل ضرب «۲۵ × ۱۳» چند می‌شود؟",
+            visual: svgArea25x13(),
+            answers: ["325"],
+            hint: "چهار بخش را جمع کن: ۲۰۰ + ۵۰ + ۶۰ + ۱۵."
+          },
+          {
+            type: "mcq", points: 30,
+            layerName: "🧅 لایه سوم: مسیر تاج افتخار قهرمان ریاضی (تا ۹۰۰ امتیاز)",
+            layerStory: "با تلسکوپ بلورین، کاخ اژدهای مهربان را در قله جزیره دیدی!",
+            text: "شکل گسترده‌ی حاصل ضرب «۴ × ۱۲۳» کدام گزینه است؟",
+            options: [
+              "۴۰۰ + ۸۰ + ۱۲",
+              "۴۰۰ + ۲۰ + ۳",
+              "۱۰۰ + ۸۰ + ۱۲",
+              "۴۰۰ + ۸۰ + ۳"
+            ],
+            correctIndex: 0,
+            hint: "عدد ۴ را در ۱۰۰ (۴۰۰)، در ۲۰ (۸۰) و در ۳ (۱۲) ضرب کن."
+          },
+          {
+            type: "desc-num", points: 30,
+            layerName: "🧅 لایه سوم: مسیر تاج افتخار قهرمان ریاضی (تا ۹۰۰ امتیاز)",
+            layerStory: "در مسیر کاخ اژدهای مهربان، باغی پر از درختان نورانی وجود دارد.",
+            text: "در باغی ۱۷ ردیف ۳۲ تایی درخت کاشته شده است؛ کل درخت‌ها چندتاست؟",
+            answers: ["544"],
+            hint: "۱۷ را به ۱۰ + ۷ باز کن: ۱۰ × ۳۲ = ۳۲۰ و ۷ × ۳۲ = ۲۲۴؛ حالا ۳۲۰ + ۲۲۴ را جمع کن."
+          },
+          {
+            type: "mcq", points: 20,
+            layerName: "🧅 لایه سوم: مسیر تاج افتخار قهرمان ریاضی (تا ۹۰۰ امتیاز)",
+            layerStory: "آخرین قدم تا دیدار با اژدهای کوچولو پوفی!",
+            text: "حاصل جمع دو عدد دورقمی ۴۵ شده است؛ اگر یکی از عددها ۲۸ باشد، عدد دیگر کدام است؟",
+            options: ["۱۷", "۲۷", "۱۵", "۲۳"],
+            correctIndex: 0,
+            hint: "برای پیدا کردن عدد مجهول، ۲۸ را از ۴۵ کم کن (۴۵ − ۲۸)."
+          },
+          {
+            type: "desc-num", isBoss: true, points: 40,
+            layerName: "💖 نگهبان مهربان جزیره ستاره‌ها",
+            layerStory: "اژدهای کوچولو پوفی با لبخند مهربان منتظر پاسخ نهایی توست!",
+            text: "اژدهای کوچولو پوفی می‌پرسد: ۱۶ بسته ستاره ۱۴ تایی روی هم چند ستاره می‌شود؟",
+            visual: svgStarPacks(),
+            answers: ["224"],
+            hint: "۱۶ × ۱۴ را به کمک جدول مساحتی حساب کن: (۱۰×۱۰) + (۱۰×۴) + (۶×۱۰) + (۶×۴) = ۱۰۰ + ۴۰ + ۶۰ + ۲۴."
+          }
+        ]
+      }
+    ];
+
+    // ========================================================
+    // وضعیت بازی و LocalStorage
+    // ========================================================
+    const STORAGE_KEY = "dream_math4_clean_v2";
+    const MAX_HINTS = 7;
+
+    let state = {
+      playerName: "",
+      totalScore: 0,
+      currentLand: 0,
+      currentQIdx: [0, 0, 0],
+      hintsUsed: [0, 0, 0],
+      revealedHints: {},
+      claimedGoals: [[false, false, false], [false, false, false], [false, false, false]],
+      completedLands: [false, false, false],
+      soundEnabled: true
+    };
+
+    let selectedMcq = null;
+    let pendingGoalIdx = null;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // ========================================================
+    // افکت‌های صوتی ملایم با Web Audio API
+    // ========================================================
+    let audioCtx = null;
+    function playTone(freq, dur, delay = 0, type = "sine", vol = 0.11) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function playSfx(kind) {
+      if (!state.soundEnabled) return;
+      if (kind === "click") playTone(560, 0.07, 0, "triangle", 0.07);
+      else if (kind === "correct") {
+        playTone(523.25, 0.13, 0, "triangle", 0.12);
+        playTone(659.25, 0.13, 0.1, "triangle", 0.12);
+        playTone(783.99, 0.15, 0.2, "triangle", 0.13);
+        playTone(1046.5, 0.25, 0.31, "sine", 0.13);
+      } else if (kind === "wrong") {
+        playTone(310, 0.14, 0, "sine", 0.09);
+        playTone(255, 0.2, 0.13, "sine", 0.09);
+      } else if (kind === "hint") {
+        playTone(740, 0.11, 0, "sine", 0.09);
+        playTone(987, 0.17, 0.09, "sine", 0.09);
+      } else if (kind === "craft") {
+        [440, 554.37, 659.25, 880].forEach((f, i) => playTone(f, 0.16, i * 0.1, "triangle", 0.13));
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const icon = state.soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-btn").textContent = icon;
+      document.getElementById("sound-btn-welcome").textContent = icon;
+      saveState();
+      if (state.soundEnabled) playSfx("click");
+    }
+
+    // ========================================================
+    // توابع کمکی اعداد فارسی و انگلیسی
+    // ========================================================
+    function toFa(n) {
+      const d = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+      return String(n).replace(/\d/g, x => d[x]);
+    }
+
+    function normalizeNum(str) {
+      if (!str) return "";
+      const fa = "۰۱۲۳۴۵۶۷۸۹";
+      const ar = "٠١٢٣٤٥٦٧٨٩";
+      let out = String(str).trim();
+      for (let i = 0; i < 10; i++) {
+        out = out.replaceAll(fa[i], String(i)).replaceAll(ar[i], String(i));
+      }
+      return out.replace(/[\s,،٬_]/g, "");
+    }
+
+    // ========================================================
+    // تایمر (سمت چپ بالا - فعال با اولین کلیک - صفر با تغییر سرزمین)
+    // ========================================================
+    function updateTimerUI() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById("timer-display").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    }
+
+    function startTimerOnFirstClick() {
+      const inPlay = !document.getElementById("gameplay-screen").classList.contains("hidden");
+      if (!inPlay || timerRunning) return;
+      timerRunning = true;
+      document.getElementById("timer-dot").className = "w-2 h-2 rounded-full bg-emerald-500 animate-ping";
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 0;
+      timerRunning = false;
+      updateTimerUI();
+      document.getElementById("timer-dot").className = "w-2 h-2 rounded-full bg-amber-400";
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#sound-btn") || e.target.closest("#sound-btn-welcome")) return;
+      startTimerOnFirstClick();
+    });
+
+    // ========================================================
+    // ذخیره و بازیابی پیشرفت
+    // ========================================================
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+          const icon = state.soundEnabled ? "🔊" : "🔇";
+          document.getElementById("sound-btn").textContent = icon;
+          document.getElementById("sound-btn-welcome").textContent = icon;
+          if (state.playerName) document.getElementById("player-name-input").value = state.playerName;
+          if (state.totalScore > 0) {
+            document.getElementById("saved-banner").classList.remove("hidden");
+            document.getElementById("saved-score-val").textContent = toFa(state.totalScore);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      const keepName = document.getElementById("player-name-input").value.trim();
+      state = {
+        playerName: keepName,
+        totalScore: 0,
+        currentLand: 0,
+        currentQIdx: [0, 0, 0],
+        hintsUsed: [0, 0, 0],
+        revealedHints: {},
+        claimedGoals: [[false, false, false], [false, false, false], [false, false, false]],
+        completedLands: [false, false, false],
+        soundEnabled: state.soundEnabled
+      };
+      document.getElementById("saved-banner").classList.add("hidden");
+      playSfx("click");
+    }
+
+    // ========================================================
+    // شروع بازی و ویرایش نام
+    // ========================================================
+    function startGame() {
+      const val = document.getElementById("player-name-input").value.trim();
+      const err = document.getElementById("name-error");
+      if (!val) {
+        err.classList.remove("hidden");
+        playSfx("wrong");
+        return;
+      }
+      err.classList.add("hidden");
+      state.playerName = val;
+      saveState();
+      playSfx("correct");
+
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("welcome-top-label").classList.add("hidden");
+      document.getElementById("top-essentials").classList.remove("hidden");
+      document.getElementById("top-essentials").classList.add("flex");
+      document.getElementById("gameplay-screen").classList.remove("hidden");
+
+      resetTimer();
+      renderGame();
+    }
+
+    function openEditNameModal() {
+      document.getElementById("edit-name-input").value = state.playerName;
+      document.getElementById("edit-name-modal").classList.remove("hidden");
+    }
+
+    function saveEditedName() {
+      const val = document.getElementById("edit-name-input").value.trim();
+      if (!val) return;
+      state.playerName = val;
+      saveState();
+      document.getElementById("edit-name-modal").classList.add("hidden");
+      playSfx("click");
+      renderGame();
+    }
+
+    function openBackpackModal() {
+      playSfx("click");
+      document.getElementById("bag-modal-name").textContent = state.playerName;
+      const grid = document.getElementById("bag-modal-grid");
+      const allGoals = [];
+      LANDS.forEach((land, lIdx) => {
+        land.goals.forEach((g, gIdx) => {
+          allGoals.push({
+            icon: g.icon,
+            name: g.name,
+            unlocked: state.claimedGoals[lIdx][gIdx],
+            req: g.threshold
+          });
+        });
+      });
+
+      grid.innerHTML = allGoals.map(item => `
+        <div class="p-3 rounded-2xl border-2 text-center ${
+          item.unlocked
+            ? "bg-gradient-to-b from-amber-50 to-pink-50 border-amber-300 shadow-sm"
+            : "bg-gray-50 border-gray-200 opacity-60"
+        }">
+          <div class="text-3xl mb-1">${item.unlocked ? item.icon : "🔒"}</div>
+          <div class="text-xs font-black text-purple-950">${item.name}</div>
+          <div class="text-[10px] font-bold mt-1 ${item.unlocked ? "text-emerald-700" : "text-gray-500"}">
+            ${item.unlocked ? "✅ ساخته/خریده شد" : `🎯 ${toFa(item.req)} امتیاز`}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("backpack-modal").classList.remove("hidden");
+    }
+
+    // ========================================================
+    // رندر صفحه بازی
+    // ========================================================
+    function renderGame() {
+      const lIdx = state.currentLand;
+      const land = LANDS[lIdx];
+      let qIdx = state.currentQIdx[lIdx];
+      if (qIdx >= land.questions.length) qIdx = land.questions.length - 1;
+      const q = land.questions[qIdx];
+
+      document.body.className = `${land.themeClass} selection:bg-pink-200 selection:text-pink-900`;
+
+      // اطلاعات ضروری نوار بالا
+      document.getElementById("header-player-name").textContent = state.playerName;
+      document.getElementById("header-total-score").textContent = toFa(state.totalScore);
+
+      const hintsLeft = Math.max(0, MAX_HINTS - state.hintsUsed[lIdx]);
+      document.getElementById("header-hints-text").textContent = `${toFa(hintsLeft)} از ۷`;
+      document.getElementById("hint-btn-badge").textContent = toFa(hintsLeft);
+
+      const hintKey = `${lIdx}-${qIdx}`;
+      const hintOpened = !!state.revealedHints[hintKey];
+      document.getElementById("hint-btn").disabled = (!hintOpened && hintsLeft <= 0);
+
+      // تعداد آیتم‌های کوله‌پشتی
+      let unlockedCount = 0;
+      state.claimedGoals.forEach(arr => arr.forEach(v => { if (v) unlockedCount++; }));
+      document.getElementById("header-bag-count").textContent = toFa(unlockedCount);
+
+      // بنر سناریو
+      document.getElementById("land-svg").innerHTML = LAND_SVGS[lIdx];
+      document.getElementById("land-title").textContent = land.title;
+      document.getElementById("layer-badge").textContent = q.layerName;
+      document.getElementById("layer-story").innerHTML = `<strong>${state.playerName} جان،</strong> ${q.layerStory}`;
+
+      // زنجیره هدفگذاری ۱۰۰ -> ۲۰۰ -> ۳۰۰
+      const chainEl = document.getElementById("goal-chain-grid");
+      chainEl.innerHTML = land.goals.map((g, idx) => {
+        const done = state.claimedGoals[lIdx][idx];
+        return `
+          <div class="p-2.5 rounded-2xl border-2 text-center transition ${
+            done ? "bg-emerald-50 border-emerald-300" : "bg-white/80 border-pink-200"
+          }">
+            <div class="text-xl sm:text-2xl">${g.icon}</div>
+            <div class="text-[11px] font-black text-purple-950 mt-0.5 leading-tight">${g.name}</div>
+            <div class="text-[10px] font-extrabold mt-0.5 ${done ? "text-emerald-700" : "text-pink-600"}">
+              ${done ? "✅ آماده شد" : `🎯 ${toFa(g.threshold)} امتیاز`}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // بنر غول مهربان
+      const bossBanner = document.getElementById("boss-banner");
+      if (q.isBoss) {
+        bossBanner.classList.remove("hidden");
+        document.getElementById("boss-svg").innerHTML = BOSS_SVGS[lIdx];
+        document.getElementById("boss-name").textContent = land.boss.name;
+        document.getElementById("boss-dialogue").textContent = land.boss.dialogue.replaceAll("{name}", state.playerName);
+      } else {
+        bossBanner.classList.add("hidden");
+      }
+
+      // راهنما
+      const hintBox = document.getElementById("hint-box");
+      document.getElementById("hint-player-name").textContent = `${state.playerName} جون`;
+      if (hintOpened) {
+        document.getElementById("hint-text").textContent = q.hint;
+        hintBox.classList.remove("hidden");
+      } else {
+        hintBox.classList.add("hidden");
+      }
+
+      document.getElementById("wrong-feedback").classList.add("hidden");
+      selectedMcq = null;
+
+      // نوع سوال و امتیاز
+      const qTypeBadge = document.getElementById("q-type-badge");
+      if (q.type === "mcq") {
+        qTypeBadge.textContent = "🎯 سوال تستی";
+        qTypeBadge.className = "px-3 py-1 rounded-xl text-xs font-black bg-pink-500 text-white";
+      } else {
+        qTypeBadge.textContent = q.isBoss ? "💖 معمای غول مهربان" : "✍️ سوال تشریحی";
+        qTypeBadge.className = "px-3 py-1 rounded-xl text-xs font-black bg-purple-600 text-white";
+      }
+      document.getElementById("q-points-badge").textContent = `✨ ${toFa(q.points)} امتیاز`;
+
+      // متن و شکل SVG سوال
+      document.getElementById("question-text").innerHTML = q.text;
+      const visualEl = document.getElementById("question-visual");
+      if (q.visual) {
+        visualEl.innerHTML = q.visual;
+        visualEl.classList.remove("hidden");
+      } else {
+        visualEl.innerHTML = "";
+        visualEl.classList.add("hidden");
+      }
+
+      // ناحیه پاسخ
+      const mcqArea = document.getElementById("mcq-area");
+      const descArea = document.getElementById("desc-area");
+      const numBox = document.getElementById("desc-number-box");
+      const fracBox = document.getElementById("desc-fraction-box");
+      const mixedBox = document.getElementById("desc-mixed-box");
+
+      if (q.type === "mcq") {
+        mcqArea.classList.remove("hidden");
+        descArea.classList.add("hidden");
+        mcqArea.innerHTML = "";
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-option p-3.5 rounded-2xl text-right font-extrabold text-purple-950 text-sm sm:text-base flex items-center gap-3";
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-full bg-pink-200 text-pink-900 flex items-center justify-center text-xs font-black flex-shrink-0">${toFa(idx + 1)}</span>
+            <span class="flex-1">${opt}</span>
+          `;
+          btn.onclick = () => {
+            playSfx("click");
+            selectedMcq = idx;
+            document.querySelectorAll(".mcq-option").forEach(el => el.classList.remove("selected"));
+            btn.classList.add("selected");
+            document.getElementById("wrong-feedback").classList.add("hidden");
+          };
+          mcqArea.appendChild(btn);
+        });
+      } else {
+        mcqArea.classList.add("hidden");
+        descArea.classList.remove("hidden");
+        numBox.classList.add("hidden");
+        fracBox.classList.add("hidden");
+        mixedBox.classList.add("hidden");
+
+        if (q.type === "desc-num") {
+          numBox.classList.remove("hidden");
+          document.getElementById("desc-num-input").value = "";
+        } else if (q.type === "desc-frac") {
+          fracBox.classList.remove("hidden");
+          document.getElementById("frac-num-input").value = "";
+          document.getElementById("frac-den-input").value = "";
+        } else if (q.type === "desc-mixed") {
+          mixedBox.classList.remove("hidden");
+          document.getElementById("mixed-whole-input").value = "";
+          document.getElementById("mixed-num-input").value = "";
+          document.getElementById("mixed-den-input").value = "";
+        }
+      }
+    }
+
+    // ========================================================
+    // راهنمای محدود (۷ عدد در هر سرزمین)
+    // ========================================================
+    function useHint() {
+      const lIdx = state.currentLand;
+      const qIdx = state.currentQIdx[lIdx];
+      const key = `${lIdx}-${qIdx}`;
+      const q = LANDS[lIdx].questions[qIdx];
+
+      if (state.revealedHints[key]) {
+        document.getElementById("hint-text").textContent = q.hint;
+        document.getElementById("hint-box").classList.remove("hidden");
+        playSfx("hint");
+        return;
+      }
+
+      if (state.hintsUsed[lIdx] >= MAX_HINTS) {
+        playSfx("wrong");
+        return;
+      }
+
+      state.hintsUsed[lIdx]++;
+      state.revealedHints[key] = true;
+      saveState();
+
+      const left = Math.max(0, MAX_HINTS - state.hintsUsed[lIdx]);
+      document.getElementById("header-hints-text").textContent = `${toFa(left)} از ۷`;
+      document.getElementById("hint-btn-badge").textContent = toFa(left);
+      document.getElementById("hint-text").textContent = q.hint;
+      document.getElementById("hint-box").classList.remove("hidden");
+      playSfx("hint");
+    }
+
+    // ========================================================
+    // بررسی پاسخ تستی و تشریحی
+    // ========================================================
+    function checkAnswer() {
+      const lIdx = state.currentLand;
+      const land = LANDS[lIdx];
+      const qIdx = state.currentQIdx[lIdx];
+      const q = land.questions[qIdx];
+      const wrongBox = document.getElementById("wrong-feedback");
+      const wrongText = document.getElementById("wrong-feedback-text");
+
+      let isCorrect = false;
+
+      if (q.type === "mcq") {
+        if (selectedMcq === null) {
+          wrongText.textContent = `${state.playerName} جون، اول یکی از گزینه‌ها رو انتخاب کن! 🌸`;
+          wrongBox.classList.remove("hidden");
+          playSfx("wrong");
+          return;
+        }
+        isCorrect = (selectedMcq === q.correctIndex);
+      } else if (q.type === "desc-num") {
+        const val = normalizeNum(document.getElementById("desc-num-input").value);
+        if (!val) {
+          wrongText.textContent = `${state.playerName} عزیزم، لطفاً پاسخ رو داخل کادر بنویس! ✍️`;
+          wrongBox.classList.remove("hidden");
+          playSfx("wrong");
+          return;
+        }
+        isCorrect = q.answers.some(a => normalizeNum(a) === val);
+      } else if (q.type === "desc-frac") {
+        const num = parseInt(normalizeNum(document.getElementById("frac-num-input").value), 10);
+        const den = parseInt(normalizeNum(document.getElementById("frac-den-input").value), 10);
+        if (isNaN(num) || isNaN(den) || den === 0) {
+          wrongText.textContent = `${state.playerName} جان، هر دو کادر صورت و مخرج رو پر کن! 🌸`;
+          wrongBox.classList.remove("hidden");
+          playSfx("wrong");
+          return;
+        }
+        isCorrect = q.validFractions.some(([vn, vd]) => num * vd === den * vn);
+      } else if (q.type === "desc-mixed") {
+        const w = parseInt(normalizeNum(document.getElementById("mixed-whole-input").value), 10);
+        const num = parseInt(normalizeNum(document.getElementById("mixed-num-input").value), 10);
+        const den = parseInt(normalizeNum(document.getElementById("mixed-den-input").value), 10);
+        if (isNaN(w) || isNaN(num) || isNaN(den) || den === 0) {
+          wrongText.textContent = `${state.playerName} جان، عدد صحیح، صورت و مخرج رو کامل بنویس! 🌸`;
+          wrongBox.classList.remove("hidden");
+          playSfx("wrong");
+          return;
+        }
+        const [vw, vn, vd] = q.mixedAnswer;
+        isCorrect = (w === vw) && (num * vd === den * vn);
+      }
+
+      if (isCorrect) {
+        wrongBox.classList.add("hidden");
+        if (!state.completedLands[lIdx]) {
+          state.totalScore += q.points;
+        }
+        saveState();
+
+        playSfx("correct");
+        launchConfetti(q.isBoss ? 48 : 26);
+
+        const praises = [
+          `آفرین ${state.playerName} جون! فوق‌العاده بودی! 🌟`,
+          `هورا ${state.playerName} باهوش! کاملاً درسته! 💖`,
+          `مرحبا به تو ${state.playerName} قهرمان! ✨`
+        ];
+        document.getElementById("congrats-emoji").textContent = q.isBoss ? "👑" : "🎉";
+        document.getElementById("congrats-title").textContent = praises[Math.floor(Math.random() * praises.length)];
+        document.getElementById("congrats-text").textContent = q.isBoss
+          ? `با مهربانی و هوش خودت دل «${land.boss.name}» رو به دست آوردی!`
+          : `یک قدم بزرگ به گنج جادویی این سرزمین نزدیک‌تر شدی!`;
+        document.getElementById("congrats-points").textContent = `+${toFa(q.points)} امتیاز ذخیره شد 💎`;
+
+        document.getElementById("congrats-modal").classList.remove("hidden");
+      } else {
+        wrongText.textContent = `اشکال نداره ${state.playerName} جون! یه بار دیگه با دقت فکر کن یا از راهنما کمک بگیر، تو حتماً می‌تونی! 💕`;
+        wrongBox.classList.remove("hidden");
+        playSfx("wrong");
+      }
+    }
+
+    function afterCongrats() {
+      document.getElementById("congrats-modal").classList.add("hidden");
+      const lIdx = state.currentLand;
+      const land = LANDS[lIdx];
+
+      // بررسی رسیدن به اهداف ۱۰۰تایی زنجیره‌ای
+      for (let gIdx = 0; gIdx < land.goals.length; gIdx++) {
+        if (state.totalScore >= land.goals[gIdx].threshold && !state.claimedGoals[lIdx][gIdx]) {
+          openWorkshopModal(gIdx);
+          return;
+        }
+      }
+
+      advanceQuestion();
+    }
+
+    function openWorkshopModal(gIdx) {
+      pendingGoalIdx = gIdx;
+      const g = LANDS[state.currentLand].goals[gIdx];
+      document.getElementById("workshop-icon").textContent = g.icon;
+      document.getElementById("workshop-title").textContent = g.name;
+      document.getElementById("workshop-desc").textContent = g.desc.replaceAll("{name}", state.playerName);
+      document.getElementById("workshop-btn").textContent = g.btnLabel;
+      document.getElementById("workshop-modal").classList.remove("hidden");
+    }
+
+    function claimWorkshopItem() {
+      const lIdx = state.currentLand;
+      if (pendingGoalIdx !== null) {
+        state.claimedGoals[lIdx][pendingGoalIdx] = true;
+        pendingGoalIdx = null;
+        saveState();
+        playSfx("craft");
+        launchConfetti(32);
+      }
+      document.getElementById("workshop-modal").classList.add("hidden");
+      advanceQuestion();
+    }
+
+    function advanceQuestion() {
+      const lIdx = state.currentLand;
+      const land = LANDS[lIdx];
+      if (state.currentQIdx[lIdx] + 1 < land.questions.length) {
+        state.currentQIdx[lIdx]++;
+        saveState();
+        renderGame();
+      } else {
+        showLandComplete();
+      }
+    }
+
+    function showLandComplete() {
+      clearInterval(timerInterval);
+      const lIdx = state.currentLand;
+      const land = LANDS[lIdx];
+      state.completedLands[lIdx] = true;
+      saveState();
+
+      document.getElementById("gameplay-screen").classList.add("hidden");
+      document.getElementById("land-complete-screen").classList.remove("hidden");
+
+      const allDone = state.completedLands.every(Boolean);
+      const finalGift = land.goals[2];
+      document.getElementById("complete-emoji").textContent = allDone ? "👑🎊👑" : finalGift.icon;
+      document.getElementById("complete-title").textContent = allDone
+        ? `تبریک بزرگ ${state.playerName} قهرمان! هر سه سرزمین فتح شدند!`
+        : `آفرین ${state.playerName} جان! ${land.title} کامل شد!`;
+      document.getElementById("complete-desc").textContent = allDone
+        ? `تو با هوش و مهربانی خودت تمام گنج‌های سه سرزمین رو ساختی و تاج افتخار قهرمان ریاضی چهارم رو به دست آوردی!`
+        : `تو «${finalGift.name}» رو به ثمر رسوندی و با ${land.boss.name} دوست شدی! امتیازت محفوظه و آماده سفر به سرزمین بعدی هستی.`;
+      document.getElementById("complete-score").textContent = toFa(state.totalScore);
+      document.getElementById("complete-time").textContent = document.getElementById("timer-display").textContent;
+
+      const btn = document.getElementById("next-land-btn");
+      if (lIdx < LANDS.length - 1) {
+        btn.innerHTML = `<span>سفر به سرزمین بعدی (امتیاز محفوظ است) ✨</span>`;
+      } else {
+        btn.innerHTML = `<span>مرور دوباره سرزمین‌ها 🔄</span>`;
+      }
+
+      launchConfetti(55);
+    }
+
+    function goToNextLand() {
+      state.currentLand = (state.currentLand + 1) % LANDS.length;
+      saveState();
+      resetTimer();
+      document.getElementById("land-complete-screen").classList.add("hidden");
+      document.getElementById("gameplay-screen").classList.remove("hidden");
+      renderGame();
+    }
+
+    // ========================================================
+    // افکت‌های بصری
+    // ========================================================
+    function launchConfetti(count = 26) {
+      const emojis = ["🌸","✨","💖","⭐","🦋","🎀","💎"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece text-xl";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 96 + "vw";
+        el.style.animationDuration = (Math.random() * 1.7 + 1.3) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }
+    }
+
+    function initSparkles() {
+      const container = document.getElementById("bg-sparkles");
+      const icons = ["✨","🌸","⭐","💫"];
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement("div");
+        s.textContent = icons[i % icons.length];
+        s.className = "absolute text-pink-300/60 select-none";
+        s.style.left = Math.random() * 94 + "%";
+        s.style.top = Math.random() * 94 + "%";
+        s.style.fontSize = (Math.random() * 12 + 12) + "px";
+        s.style.animation = `sparkleTwinkle ${Math.random() * 3 + 2.5}s infinite ease-in-out ${Math.random() * 2}s`;
+        container.appendChild(s);
+      }
+    }
+
+    window.onload = function() {
+      initSparkles();
+      loadState();
+    };
+  </script>
+</body>
+</html>
